@@ -1,0 +1,19 @@
+{
+  "name": "site-monitor-cron",
+  "version": "1.0.0",
+  "description": "30-minute polling cron that checks for new pending site actions and iMessages the operator when new items arrive. Edge-triggered (only fires on new arrivals, not all pending). AppleScript argv-based to prevent injection.",
+  "stack": ["node"],
+  "category": "monitoring",
+  "env_required": [],
+  "wiring_steps": [
+    "Copy _lastKnownPendingIds, pollSiteActions(), and setInterval call",
+    "Replace SITE_ACTION_REGISTRY with your data sources",
+    "Update the osascript buddy handle to your iMessage address",
+    "Call pollSiteActions() once on startup to prime known-set (no message sent)"
+  ],
+  "known_issues_fixed": [
+    "Edge-trigger pattern: primes known-set on startup so restarts dont spam you",
+    "AppleScript argv pattern: message passed as -- arg not interpolated into script source"
+  ],
+  "source_project": "maxwell"
+}

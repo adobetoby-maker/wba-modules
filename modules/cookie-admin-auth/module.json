@@ -1,0 +1,20 @@
+{
+  "name": "cookie-admin-auth",
+  "version": "1.0.0",
+  "description": "Password-based admin login with httpOnly secure cookie. Timing-safe comparison. No Supabase required — standalone secret-based auth.",
+  "stack": ["nextjs"],
+  "category": "auth",
+  "env_required": ["ADMIN_SECRET"],
+  "wiring_steps": [
+    "Copy src/adminAuth.ts → lib/adminAuth.ts",
+    "Copy src/auth-route.ts → app/api/auth/route.ts",
+    "Set ADMIN_SECRET in .env.local",
+    "Add middleware to protect /admin/* routes",
+    "Login page POSTs to /api/auth with { password }"
+  ],
+  "known_issues_fixed": [
+    "crypto.timingSafeEqual prevents timing-based user enumeration attacks",
+    "httpOnly + SameSite=Strict + Secure flags on cookie"
+  ],
+  "source_project": "jrs-auto-repair"
+}

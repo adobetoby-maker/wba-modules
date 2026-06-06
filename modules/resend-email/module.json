@@ -1,0 +1,19 @@
+{
+  "name": "resend-email",
+  "version": "1.0.0",
+  "description": "Resend wrapper with HTML templates for invoices, notifications, transactional email. HTML-escaped user content. Works from any server action or API route.",
+  "stack": ["nextjs", "node"],
+  "category": "email",
+  "env_required": ["RESEND_API_KEY", "FROM_EMAIL"],
+  "wiring_steps": [
+    "Copy src/email.ts → app/actions/email.ts or lib/email.ts",
+    "Set RESEND_API_KEY and FROM_EMAIL in .env.local",
+    "Verify your sending domain in the Resend dashboard before go-live",
+    "Call sendEmail({ to, subject, html, text }) from server actions"
+  ],
+  "known_issues_fixed": [
+    "HTML escaping on all user-supplied content before template interpolation",
+    "Resend domain must be verified — unverified domain silently fails delivery"
+  ],
+  "source_project": "jrs-auto-repair"
+}

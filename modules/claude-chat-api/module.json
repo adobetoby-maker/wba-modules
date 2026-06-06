@@ -1,0 +1,20 @@
+{
+  "name": "claude-chat-api",
+  "version": "1.0.0",
+  "description": "Streaming chat endpoint powered by Claude Haiku. History windowing (last 10 msgs), message length cap, system prompt caching, graceful error handling.",
+  "stack": ["nextjs"],
+  "category": "ai",
+  "env_required": ["ANTHROPIC_API_KEY"],
+  "wiring_steps": [
+    "Copy src/route.ts → app/api/chat/route.ts",
+    "Set ANTHROPIC_API_KEY in .env.local",
+    "Edit SYSTEM_PROMPT constant to match your business context",
+    "Frontend: POST { messages: [] } to /api/chat, stream with ReadableStream"
+  ],
+  "known_issues_fixed": [
+    "History window (last 10) prevents unbounded context growth",
+    "2000-char message truncation prevents single-message token bombs",
+    "Ephemeral cache on system prompt reduces cost on repeated calls"
+  ],
+  "source_project": "jrs-auto-repair"
+}

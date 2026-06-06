@@ -1,0 +1,19 @@
+{
+  "name": "shop-config",
+  "version": "1.0.0",
+  "description": "Single source of truth for business metadata (name, phone, address, hours, services, colors). File-based override support. Prevents fs from leaking into client bundle.",
+  "stack": ["nextjs"],
+  "category": "config",
+  "env_required": [],
+  "wiring_steps": [
+    "Copy lib/shopInfo.ts and lib/getShopConfig.ts",
+    "Edit shopInfo.ts with your business details",
+    "Import getShopConfig() in Server Components for dynamic override support",
+    "Import shopInfo directly in Client Components (no fs dependency)"
+  ],
+  "known_issues_fixed": [
+    "Dynamic import of fs in getShopConfig prevents fs entering client bundle",
+    "Static shopInfo export is client-safe — no dynamic imports needed"
+  ],
+  "source_project": "jrs-auto-repair"
+}

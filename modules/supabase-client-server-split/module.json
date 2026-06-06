@@ -1,0 +1,20 @@
+{
+  "name": "supabase-client-server-split",
+  "version": "1.0.0",
+  "description": "Three-tier Supabase init: service role (server-only, bypasses RLS), anon key (browser-safe), SSR session client. Never cross the streams.",
+  "stack": ["nextjs", "supabase"],
+  "category": "auth",
+  "env_required": ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"],
+  "wiring_steps": [
+    "Copy src/ → lib/supabase/ in your project",
+    "Add 3 env vars to .env.local",
+    "Server Components → import from lib/supabase/server.ts only",
+    "Client Components → import from lib/supabase/client.ts only",
+    "API routes → import from lib/supabase/admin.ts only — NEVER in client bundle"
+  ],
+  "known_issues_fixed": [
+    "Lazy proxy init prevents build-time crashes when env vars missing",
+    "Service role key never reachable from browser — enforced by import path convention"
+  ],
+  "source_project": "jrs-auto-repair"
+}

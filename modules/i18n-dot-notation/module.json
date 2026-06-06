@@ -1,0 +1,18 @@
+{
+  "name": "i18n-dot-notation",
+  "version": "1.0.0",
+  "description": "Lightweight i18n: load locale JSON, resolve dot-notation keys (login.welcome), variable interpolation ({name}). Falls back to English, returns key if missing.",
+  "stack": ["any"],
+  "category": "i18n",
+  "env_required": [],
+  "wiring_steps": [
+    "Copy src/translations.ts → lib/i18n/translations.ts",
+    "Create lib/i18n/locales/en.json and es.json with your strings",
+    "const t = getTranslator(locale); t('login.welcome', { name: 'Toby' })"
+  ],
+  "known_issues_fixed": [
+    "Falls back to English on missing locale — never crashes",
+    "Returns dot-notation key as string if not found — easy to spot untranslated strings"
+  ],
+  "source_project": "lms-vericore"
+}

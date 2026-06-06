@@ -1,0 +1,19 @@
+{
+  "name": "invoice-calc-engine",
+  "version": "1.0.0",
+  "description": "Pure TS functions for invoice math: line totals, subtotal, tax, grand total. Cents rounding. Includes Vitest test suite. Zero dependencies.",
+  "stack": ["any"],
+  "category": "billing",
+  "env_required": [],
+  "wiring_steps": [
+    "Copy src/calculate.ts → lib/invoices/calculate.ts",
+    "Copy src/calculate.test.ts if you want tests",
+    "npm install -D vitest (tests only)",
+    "Import calculateInvoice({ lineItems, taxRate }) — returns { subtotal, tax, total }"
+  ],
+  "known_issues_fixed": [
+    "Math.round(x * 100) / 100 rounding prevents floating-point display errors",
+    "Tax calculated on subtotal not individual lines — matches standard accounting"
+  ],
+  "source_project": "jrs-auto-repair"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "demo-outreach-pipeline",
+  "version": "1.0.0",
+  "description": "Full cold-outreach pipeline: Haiku drafts personalized email → Council of 5 reviews → preview sent to operator inbox → one-tap send via Resend. Saves pending drafts to JSON files. Idempotency on send (already-sent guard).",
+  "stack": ["node"],
+  "category": "ai",
+  "env_required": ["RESEND_API_KEY", "TOBY_EMAIL", "MAXWELL_INTERNAL_SECRET"],
+  "wiring_steps": [
+    "Copy OUTREACH_DIR setup, sendViaResend(), draftOutreachEmail(), and the 3 endpoints",
+    "Set env vars in .env",
+    "Create outreach directory: mkdir -p ~/maxwell/demo-outreach",
+    "POST /demo/compose {business, ownerEmail, demoUrl, ownerName?, notes?}",
+    "GET /demo/pending to list drafts",
+    "POST /demo/send/:id to fire the email"
+  ],
+  "known_issues_fixed": [
+    "Path traversal: id validated with /^[a-z0-9]{4,32}$/ + pathResolve containment check",
+    "Already-sent guard returns 409 — prevents double-sending",
+    "HTML escaping on all user content before email interpolation"
+  ],
+  "source_project": "maxwell"
+}

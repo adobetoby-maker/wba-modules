@@ -1,0 +1,18 @@
+{
+  "name": "nextjs-seo-metadata",
+  "version": "1.0.0",
+  "description": "Factory for Next.js Metadata objects with OpenGraph, Twitter cards, canonical URLs. One call per page.tsx. Zero config beyond title + description.",
+  "stack": ["nextjs"],
+  "category": "seo",
+  "env_required": [],
+  "wiring_steps": [
+    "Copy src/seo.ts → lib/seo.ts",
+    "Update BASE_URL constant to your domain",
+    "In page.tsx: export const metadata = generateMetadata({ title, description, path, image })"
+  ],
+  "known_issues_fixed": [
+    "Canonical URL trailing-slash normalization",
+    "og:image falls back to /og-default.png when no image provided"
+  ],
+  "source_project": "climb-france"
+}

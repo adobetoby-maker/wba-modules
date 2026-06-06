@@ -1,0 +1,20 @@
+{
+  "name": "council-of-5",
+  "version": "1.0.0",
+  "description": "5 parallel AI reviewers (Strategist, Wordsmith, Client Advocate, Closer, Risk Officer) running Claude Haiku simultaneously. Returns consensus (pass/flag/block), avg score, and per-reviewer insights + suggestions. Pre-send gate for any outgoing content.",
+  "stack": ["node", "nextjs"],
+  "category": "ai",
+  "env_required": [],
+  "wiring_steps": [
+    "Requires claude CLI installed and authenticated (claude -p works)",
+    "Copy the COUNCIL_MEMBERS array, parseCouncilResponse(), and POST /council/review handler",
+    "POST {content, type, context} to /council/review",
+    "Returns {consensus: pass|flag|block, avg_score, reviews:[{id,name,verdict,score,insight,suggestion}]}"
+  ],
+  "known_issues_fixed": [
+    "parseCouncilResponse strips markdown code fences before JSON.parse",
+    "Each reviewer has fallback {verdict:flag, score:5} if Claude call fails — never breaks the pipeline",
+    "Consensus: block if any block, flag if any flag, pass only if all pass"
+  ],
+  "source_project": "maxwell"
+}

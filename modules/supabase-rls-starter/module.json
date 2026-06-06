@@ -1,0 +1,18 @@
+{
+  "name": "supabase-rls-starter",
+  "version": "1.0.0",
+  "description": "Standard RLS policy templates for common patterns: user-owns-row, admin-bypass, public-read, vendor-scoped. SQL migration files ready to apply.",
+  "stack": ["supabase"],
+  "category": "database",
+  "env_required": ["SUPABASE_SERVICE_ROLE_KEY"],
+  "wiring_steps": [
+    "Apply supabase/migrations/001_rls_policies.sql to your project",
+    "Adjust table names in the policy SQL",
+    "Test with: supabase db query --linked SELECT * FROM <table> (anon key should be blocked)"
+  ],
+  "known_issues_fixed": [
+    "Admin bypass uses service_role check not a custom role — compatible with Supabase Auth",
+    "Public read policy requires explicit column list — avoids accidental sensitive column exposure"
+  ],
+  "source_project": "salvorias-marketplace"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "auth-multitier",
+  "version": "1.0.0",
+  "description": "Admin / vendor / user / demo multi-role auth via Supabase. Separate login routes per role, middleware gating, session scoping. Demo mode = read-only preview without credentials.",
+  "stack": ["nextjs", "supabase"],
+  "category": "auth",
+  "env_required": ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "ADMIN_SECRET"],
+  "wiring_steps": [
+    "Copy lib/supabase/ (3-tier split), middleware.ts, app/(admin)/login, app/(vendor)/login",
+    "Set all 4 env vars",
+    "Add role column to users table: role IN ('admin','vendor','user','demo')",
+    "Update ADMIN_ROUTES and VENDOR_ROUTES arrays in middleware.ts",
+    "Admin uses cookie session — portal uses Supabase JWT — never mix"
+  ],
+  "known_issues_fixed": [
+    "Middleware prefix gating — /vendors/* blocked unless role=vendor",
+    "Admin cookie and Supabase JWT are separate — mixing caused silent 401s in prod",
+    "Demo user gets read-only Supabase RLS policy"
+  ],
+  "source_project": "salvorias-marketplace"
+}

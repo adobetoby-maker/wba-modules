@@ -1,0 +1,19 @@
+{
+  "name": "pwa-manifest",
+  "version": "1.0.0",
+  "description": "Complete PWA setup: manifest.json, service worker with offline fallback, iOS splash screens, and all icon sizes (192, 512, maskable). Add-to-homescreen ready.",
+  "stack": ["nextjs", "any"],
+  "category": "pwa",
+  "env_required": [],
+  "wiring_steps": [
+    "Copy public/manifest.json, public/sw.js, and public/icons/",
+    "Update manifest.json: name, short_name, theme_color, background_color",
+    "In layout.tsx: <link rel=manifest href=/manifest.json>",
+    "Generate icons: node scripts/gen-icons.js (or use realfavicongenerator.net)"
+  ],
+  "known_issues_fixed": [
+    "iOS requires apple-touch-icon meta tag separately from manifest",
+    "Service worker scope must match manifest start_url"
+  ],
+  "source_project": "silver-creek-logistics"
+}

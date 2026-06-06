@@ -1,0 +1,20 @@
+{
+  "name": "react-pdf-invoice",
+  "version": "1.0.0",
+  "description": "PDF invoice generation via @react-pdf/renderer. Streams application/pdf. Dual auth: admin session cookie OR public_token query param for client-facing links.",
+  "stack": ["nextjs"],
+  "category": "billing",
+  "env_required": ["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"],
+  "wiring_steps": [
+    "npm install @react-pdf/renderer",
+    "Copy src/ → app/api/invoice-pdf/[id]/route.ts",
+    "Customize InvoiceDocument component with your branding/fields",
+    "Add public_token column (uuid) to invoices table in Supabase",
+    "Client link: /api/invoice-pdf/{id}?token={public_token}"
+  ],
+  "known_issues_fixed": [
+    "Dual auth prevents unauthorized access without breaking client-facing links",
+    "@react-pdf/renderer is server-only — must never be imported in Client Components"
+  ],
+  "source_project": "jrs-auto-repair"
+}

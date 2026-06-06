@@ -1,0 +1,20 @@
+{
+  "name": "upstash-ratelimit",
+  "version": "1.0.0",
+  "description": "Two-tier rate limiting via Upstash Redis: 30 req/60s reads (IP), 10 req/60s writes (user ID). Dev-safe no-op when env vars are placeholders.",
+  "stack": ["nextjs", "cloudflare-workers"],
+  "category": "security",
+  "env_required": ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+  "wiring_steps": [
+    "npm install @upstash/ratelimit @upstash/redis",
+    "Create Upstash Redis DB at upstash.com — free tier sufficient",
+    "Copy src/rate-limit.ts → lib/rate-limit.ts",
+    "In API routes: const { success } = await ratelimit.read.limit(ip)",
+    "Return 429 if !success"
+  ],
+  "known_issues_fixed": [
+    "Dev fallback: detects placeholder URL and disables limiting — no Upstash account needed locally",
+    "Sliding window algorithm (fairer than fixed window for bursty traffic)"
+  ],
+  "source_project": "salvorias-marketplace"
+}

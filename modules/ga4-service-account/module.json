@@ -1,0 +1,20 @@
+{
+  "name": "ga4-service-account",
+  "version": "1.0.0",
+  "description": "Fetch GA4 analytics (sessions, users, pageviews, top pages) via Google service account JWT. No OAuth flow. Returns structured data for dashboards.",
+  "stack": ["nextjs", "node"],
+  "category": "analytics",
+  "env_required": ["GOOGLE_SA_KEY", "GA4_PROPERTY_ID"],
+  "wiring_steps": [
+    "Create Google Cloud service account with GA4 Viewer role",
+    "Download JSON key — set GOOGLE_SA_KEY=<full JSON as single-line string>",
+    "Set GA4_PROPERTY_ID=properties/XXXXXXXXX (from GA4 admin)",
+    "Copy src/ga4.ts → lib/ga4.ts",
+    "Call getGA4Stats({ startDate, endDate }) from any server action"
+  ],
+  "known_issues_fixed": [
+    "Graceful zero-fallback on error — dashboard never crashes if GA4 unreachable",
+    "RS256 JWT signing via Node crypto — no google-auth-library needed"
+  ],
+  "source_project": "manage-worker-bee"
+}
